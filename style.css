@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* 🎬 Texto estilo subtítulo */
+#texto {
+  position: absolute;
+  bottom: 40px;
+  left: 20px;
+  width: 45vw;
+  max-width: 320px;
+  color: #ffd700;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+  line-height: 1.6;
+  text-shadow: 0 0 8px #ffd700;
+}
+
+/* ✨ Líneas suaves */
+.linea {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(20px);
+  animation: aparecerLinea 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes aparecerLinea {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(20px);
+  }
+  60% {
+    opacity: 0.7;
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* 🌼 Flores */
+.flor {
+  position: absolute;
+  animation: caer linear forwards;
+  filter: drop-shadow(0 0 6px yellow);
+}
+
+/* Rastro */
+.flor::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(45deg, rgba(255,255,0,1), transparent);
+  top: -50px;
+  left: -15px;
+  transform: rotate(-35deg);
+}
+
+@keyframes caer {
+  0% {
+    transform: translate(-150px, -150px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(200px, 110vh);
+    opacity: 0.5;
+  }
+}
